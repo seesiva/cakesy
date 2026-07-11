@@ -1,0 +1,19 @@
+# Cline Rules — Cakesy Bakery Website
+
+This project's operating contract is **`CLAUDE.md`** at the repository root.
+It is the single source of truth for every autonomous agent — including Cline.
+
+**Before any action:** read `CLAUDE.md` in full and follow it exactly. It defines:
+
+- Project overview & fixed tech stack (Next.js App Router, RSC, TypeScript,
+  Tailwind, shadcn/ui, Zustand).
+- Core commands (`npm run dev` / `build` / `lint`).
+- Code style & architecture rules (folder structure, data separation into
+  `src/data/`, strict typing, atomic component isolation).
+- Autonomous loop & token guardrails (CodeGraph-before-scan, the 2-build-loop
+  cap, no unapproved installs, read narrowly).
+- Design System integration — consume `design-system/` tokens only; never
+  hard-code hex/px/ms; Ink Navy = primary action color, Gold = accent only.
+
+Do not duplicate or restate rules here. If `CLAUDE.md` and a general habit
+conflict, `CLAUDE.md` wins. If a rule blocks the task, stop and ask — do not loop.

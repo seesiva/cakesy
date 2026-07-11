@@ -1,12 +1,23 @@
 # CLAUDE.md — Cakesy Bakery Website · Agent Harness & Memory Anchor
 
 > **Read this file fully before any action.** It is the operating contract for
-> every autonomous agent (Claude, Qwen, or otherwise) working in this repo. It
-> exists to prevent looping, hallucination, wasted tokens, and brand/architecture
-> drift. When a rule here conflicts with a general habit, **this file wins.**
+> every autonomous agent (Claude, Cline, Qwen, or otherwise) working in this
+> repo. It exists to prevent looping, hallucination, wasted tokens, and
+> brand/architecture drift. When a rule here conflicts with a general habit,
+> **this file wins.**
 >
 > Scope note: this file lives at the project root and applies to the entire
 > `cakesy/` tree (`assets/`, `design-system/`, `src/`).
+>
+> **Agent compatibility.** This file is the single source of truth for all
+> agents. Because different tools auto-load different rule files, thin pointer
+> files re-export it — do not duplicate rules into them:
+>
+> | Agent | Rules file it reads | Action |
+> |---|---|---|
+> | Claude / Claude Code | `CLAUDE.md` (this file) | — |
+> | Cline | `.clinerules` | defers to this file |
+> | Qwen / other | `CLAUDE.md` (point it here) | read this file first |
 
 ---
 
