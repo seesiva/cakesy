@@ -1,0 +1,85 @@
+/* Cakesy — global stylesheet.
+   Design tokens are imported in layout.tsx (src/styles/cakesy.tokens.css)
+   BEFORE this file, so the semantic color and font custom properties resolve here. */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--leading-relaxed);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Display type = Fraunces, with the artisanal optical/soft/wonk expression. */
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-variation-settings: "SOFT" var(--fraunces-soft), "WONK" var(--fraunces-wonk);
+    line-height: var(--leading-tight);
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  /* Global visible focus — the 2-ring token (A11y chapter). */
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+    border-radius: var(--radius-xs);
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-accent) 28%, transparent);
+    color: var(--color-text);
+  }
+}
+
+@layer utilities {
+  /* Reading measure for long-form prose. */
+  .measure { max-width: var(--measure); }
+  .measure-tight { max-width: var(--measure-tight); }
+
+  /* Letterspaced uppercase eyebrow — the "ARTISAN PATISSERIE" voice. */
+  .eyebrow {
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wider);
+    font-weight: var(--weight-semibold);
+    font-size: var(--text-sm);
+    color: var(--color-accent-text);
+  }
+
+  /* Gold hairline "frame" motif from the invitation asset. */
+  .hairline-frame { box-shadow: var(--shadow-inset-hair); }
+}
+
+/* Skip-link: visible only on focus. */
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-4);
+  z-index: var(--z-max);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-150%);
+  transition: transform var(--dur-base) var(--ease-standard);
+}
+.skip-link:focus { transform: translateY(0); }
