@@ -103,6 +103,10 @@
   --color-danger:          var(--danger-500);
   --color-info:            var(--info-500);
 
+  /* WhatsApp — external brand channel color (ordering CTA only) */
+  --color-whatsapp:        #25D366;
+  --color-whatsapp-hover:  #1EBE57;
+
   /* Focus ring (see A11y chapter) */
   --color-focus:           var(--blue-400);
   --color-focus-contrast:  var(--cream-50);

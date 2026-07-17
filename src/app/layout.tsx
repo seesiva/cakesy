@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import { Fraunces, Hanken_Grotesk } from "next/font/google";
 import "@/styles/cakesy.tokens.css";
 import "./globals.css";
+import { Header } from "@/components/sections/Header";
+import { Footer } from "@/components/sections/Footer";
+import { CartDrawer } from "@/components/sections/CartDrawer";
+import { WhatsAppFab } from "@/components/sections/WhatsAppFab";
+import { LocalBusinessJsonLd } from "@/components/seo/LocalBusinessJsonLd";
 
 // Display serif — Fraunces (variable). Populates --font-display.
 const display = Fraunces({
@@ -43,7 +48,12 @@ export default function RootLayout({
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        {children}
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <CartDrawer />
+        <WhatsAppFab />
+        <LocalBusinessJsonLd />
       </body>
     </html>
   );
