@@ -45,6 +45,7 @@ const config: Config = {
         success:   v("--color-success"),
         danger:    v("--color-danger"),
         info:      v("--color-info"),
+        whatsapp:  { DEFAULT: v("--color-whatsapp"), hover: v("--color-whatsapp-hover") },
         // Raw ramps for illustration/photography treatments:
         gold:  { 50:"#FBF5EA",100:"#F3E6CC",200:"#E8CF9F",300:"#D9B571",400:"#C9A15E",500:"#B7893F",600:"#9A6E2E",700:"#7C5722",800:"#5E411A",900:"#3F2C12" },
         blue:  { 50:"#EEF2F6",100:"#D6E0EA",200:"#AFC2D4",300:"#86A1BC",400:"#5E7C9B",500:"#456185",600:"#33496A",700:"#2A3F63",800:"#1E2E49",900:"#142034" },

@@ -4,8 +4,9 @@ Website for **Cakesy**, a premium artisan bakery / cloud kitchen in Coimbatore,
 Tamil Nadu (est. 2019). Built to feel like a boutique European patisserie —
 photography-first, editorial, and calm — never a food-delivery catalogue.
 
-> **Status:** design & specification phase. Application code (`src/`) is scaffolded
-> against the system below.
+> **Status:** core site built and verified (Home, Menu, product pages, custom
+> cake builder, cart, About, Contact, FAQ, policies, 404). Product photography
+> and real pricing are the main remaining content tasks.
 
 ## Repository
 
@@ -13,7 +14,13 @@ photography-first, editorial, and calm — never a food-delivery catalogue.
 |---|---|
 | [`CLAUDE.md`](CLAUDE.md) | Agent harness & engineering contract — **read first** |
 | [`design-system/`](design-system/) | Full Design System Specification (tokens + 6 chapters) |
-| `src/` | Next.js App Router application (to be scaffolded) |
+| [`src/`](src/) | Next.js App Router application (routes, components, data, store) |
+
+### App structure
+- `src/app/` — routes (Home, `menu`, `menu/[id]`, `custom`, `about`, `contact`, `faq`, `policies`, `thank-you`, 404) + `sitemap.ts`, `robots.ts`, `opengraph-image`.
+- `src/components/` — `ui/` primitives + `sections/` page sections + `seo/`.
+- `src/data/` — `menu.ts` (catalogue), `faq.ts`. `src/store/cart.ts` — Zustand cart.
+- `src/styles/cakesy.tokens.css` — compiled design tokens consumed by the app.
 
 The design system is the single source of visual truth. Start at
 [`design-system/README.md`](design-system/README.md).
