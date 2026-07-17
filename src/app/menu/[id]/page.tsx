@@ -42,8 +42,45 @@ export default async function ProductPage({
     .slice(0, 4);
   const orderMsg = `Hello ${site.name}! I'd like to order the ${item.name} (${formatINR(item.priceINR)}). `;
 
+  // Structured data — Product + Offer and Breadcrumb (no fabricated ratings).
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: item.name,
+    description: item.descriptor,
+    category: categoryNames[item.category],
+    brand: { "@type": "Brand", name: site.name },
+    offers: {
+      "@type": "Offer",
+      price: item.priceINR,
+      priceCurrency: "INR",
+      availability:
+        item.available === false
+          ? "https://schema.org/PreOrder"
+          : "https://schema.org/InStock",
+      url: `${site.url}/menu/${item.id}`,
+    },
+  };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+      { "@type": "ListItem", position: 2, name: "Menu", item: `${site.url}/menu` },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: categoryNames[item.category],
+        item: `${site.url}/menu?category=${item.category}`,
+      },
+      { "@type": "ListItem", position: 4, name: item.name, item: `${site.url}/menu/${item.id}` },
+    ],
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <Container className="pt-8">
         <nav aria-label="Breadcrumb" className="text-sm text-text-muted">
           <ol className="flex flex-wrap items-center gap-2">
