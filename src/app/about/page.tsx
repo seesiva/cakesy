@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     "Learn how Cakesy grew from home baking into a boutique artisan patisserie in Coimbatore, crafting custom cakes and celebration desserts to order.",
   alternates: {
-    canonical: "https://www.cakesy.in/about",
+    canonical: `${site.url}/about`,
   },
 };
 

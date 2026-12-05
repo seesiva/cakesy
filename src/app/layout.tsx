@@ -8,6 +8,7 @@ import { CartDrawer } from "@/components/sections/CartDrawer";
 import { WhatsAppFab } from "@/components/sections/WhatsAppFab";
 import { LocalBusinessJsonLd } from "@/components/seo/LocalBusinessJsonLd";
 import { MobileActionBar } from "@/components/sections/MobileActionBar";
+import { site } from "@/lib/site";
 
 // Display serif — Fraunces (variable). Populates --font-display.
 const display = Fraunces({
@@ -24,7 +25,7 @@ const sans = Hanken_Grotesk({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.cakesy.in"),
+  metadataBase: new URL(site.url),
   title: {
     default: "Cakesy | Best 100% Eggless Artisan Cakes & Brownies in Coimbatore",
     template: "%s · Cakesy",
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
     "geo.placename": "Coimbatore",
   },
   alternates: {
-    canonical: "https://www.cakesy.in",
+    canonical: site.url,
   },
   openGraph: {
     title: "Cakesy | Best 100% Eggless Artisan Cakes & Brownies in Coimbatore",
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
       "Order handcrafted 100% eggless cakes, Belgian couverture brownies, and custom celebration cakes in Coimbatore. Baked fresh to order since 2019.",
     locale: "en_IN",
     type: "website",
-    url: "https://www.cakesy.in",
+    url: site.url,
   },
   twitter: {
     card: "summary_large_image",

@@ -15,6 +15,7 @@ interface CartState {
   isOpen: boolean;
   deliveryArea: string;
   otherDeliveryArea: string;
+  deliveryPincode: string;
   preferredDeliveryDate: string;
   add: (item: { id: string; name: string; priceINR: number; weight?: CakeWeight }) => void;
   setQty: (id: string, qty: number) => void;
@@ -22,6 +23,7 @@ interface CartState {
   clear: () => void;
   setDeliveryArea: (area: string) => void;
   setOtherDeliveryArea: (area: string) => void;
+  setDeliveryPincode: (pincode: string) => void;
   setPreferredDeliveryDate: (date: string) => void;
   openCart: () => void;
   closeCart: () => void;
@@ -36,6 +38,7 @@ export const useCart = create<CartState>()(
       isOpen: false,
       deliveryArea: "",
       otherDeliveryArea: "",
+      deliveryPincode: "",
       preferredDeliveryDate: "",
       add: (item) =>
         set((s) => {
@@ -70,6 +73,7 @@ export const useCart = create<CartState>()(
             deliveryArea === "Other" ? s.otherDeliveryArea : "",
         })),
       setOtherDeliveryArea: (otherDeliveryArea) => set({ otherDeliveryArea }),
+      setDeliveryPincode: (deliveryPincode) => set({ deliveryPincode }),
       setPreferredDeliveryDate: (preferredDeliveryDate) =>
         set({ preferredDeliveryDate }),
       openCart: () => set({ isOpen: true }),
@@ -82,6 +86,7 @@ export const useCart = create<CartState>()(
         lines: s.lines,
         deliveryArea: s.deliveryArea,
         otherDeliveryArea: s.otherDeliveryArea,
+        deliveryPincode: s.deliveryPincode,
         preferredDeliveryDate: s.preferredDeliveryDate,
       }),
     },

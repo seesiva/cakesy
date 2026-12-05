@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Policies",
   description: "Ordering, delivery, cancellation and privacy policies for Cakesy.",
   alternates: {
-    canonical: "https://www.cakesy.in/policies",
+    canonical: `${site.url}/policies`,
   },
 };
 

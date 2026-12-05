@@ -8,11 +8,11 @@ export function LocalBusinessJsonLd() {
     name: site.name,
     description: `100% eggless ${site.tagline.toLowerCase()} — handcrafted cakes, brownies and desserts made to order in ${site.locality} since ${site.established}.`,
     url: site.url,
-    telephone: site.phoneSecondary.replace(/\s/g, ""),
+    telephone: site.phone.replace(/\s/g, ""),
     foundingDate: String(site.established),
     priceRange: "₹₹",
     servesCuisine: "Eggless Bakery, Artisan Patisserie",
-    openingHours: "Mo-Su 09:00-21:00",
+    openingHours: site.openingHours,
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: [
@@ -24,8 +24,8 @@ export function LocalBusinessJsonLd() {
         "Saturday",
         "Sunday",
       ],
-      opens: "09:00",
-      closes: "21:00",
+      opens: site.openingTime,
+      closes: site.closingTime,
     },
     keywords: [
       "custom cakes Coimbatore",

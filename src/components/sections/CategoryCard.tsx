@@ -19,6 +19,7 @@ export function CategoryCard({ category }: { category: CategoryMeta }) {
         src={category.image.src}
         alt={category.image.alt}
         label={category.name}
+        kind={category.image.kind}
         sizes="(min-width:1024px) 20vw, (min-width:768px) 33vw, 50vw"
         className="aspect-[4/3] rounded-md transition-transform duration-slow ease-entrance group-hover:scale-[1.02]"
       />

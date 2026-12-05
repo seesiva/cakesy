@@ -3,7 +3,7 @@ import { menu } from "@/data/menu";
 import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/menu", "/custom", "/about", "/contact", "/faq", "/policies"].map(
+  const routes = ["", "/menu", "/custom", "/corporate-gifting", "/about", "/contact", "/faq", "/policies"].map(
     (path) => ({
       url: `${site.url}${path}`,
       lastModified: new Date(),

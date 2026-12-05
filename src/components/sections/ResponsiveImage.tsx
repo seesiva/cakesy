@@ -9,6 +9,7 @@ interface ResponsiveImageProps {
   src: string;
   alt: string;
   label: string;
+  kind?: "photo" | "illustration";
   className?: string;
   sizes: string;
   priority?: boolean;
@@ -18,6 +19,7 @@ export function ResponsiveImage({
   src,
   alt,
   label,
+  kind,
   className,
   sizes,
   priority = false,
@@ -53,6 +55,11 @@ export function ResponsiveImage({
           loaded ? "opacity-100" : "opacity-0",
         )}
       />
+      {kind === "photo" && (
+        <span className="absolute bottom-3 left-3 rounded-pill bg-surface/90 px-3 py-1 text-2xs font-semibold text-text shadow-sm">
+          Actual Product Photo
+        </span>
+      )}
     </div>
   );
 }

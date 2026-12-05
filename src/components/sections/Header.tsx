@@ -26,6 +26,7 @@ function EgglessMark() {
 const NAV = [
   { href: "/menu", label: "Menu" },
   { href: "/custom", label: "Custom Cake" },
+  { href: "/corporate-gifting", label: "Corporate Gifting" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
   { href: "/faq", label: "FAQ" },

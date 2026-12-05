@@ -17,9 +17,10 @@ photography-first, editorial, and calm — never a food-delivery catalogue.
 | [`src/`](src/) | Next.js App Router application (routes, components, data, store) |
 
 ### App structure
-- `src/app/` — routes (Home, `menu`, `menu/[id]`, `custom`, `about`, `contact`, `faq`, `policies`, `thank-you`, 404) + `sitemap.ts`, `robots.ts`, `opengraph-image`.
+- `src/app/` — routes (Home, `menu`, `menu/[id]`, `custom`, `corporate-gifting`, `about`, `contact`, `faq`, `policies`, `thank-you`, 404) + `sitemap.ts`, `robots.ts`, and Open Graph images.
 - `src/components/` — `ui/` primitives + `sections/` page sections + `seo/`.
-- `src/data/` — `menu.ts` (catalogue), `faq.ts`. `src/store/cart.ts` — Zustand cart.
+- `src/data/` — `menu.ts` (catalogue), `add-ons.ts`, `corporate-gifting.ts`, `faq.ts`. `src/store/cart.ts` — persisted Zustand cart.
+- `src/config/site.ts` — canonical business, contact, and opening-hours details.
 - `src/styles/cakesy.tokens.css` — compiled design tokens consumed by the app.
 
 The design system is the single source of visual truth. Start at
@@ -38,6 +39,14 @@ npm run dev      # http://localhost:3000
 npm run build    # production build
 npm run lint     # lint + type-aware checks
 ```
+
+### Online checkout
+
+The Razorpay checkout is enabled only after configuring `RAZORPAY_KEY_ID` and
+`RAZORPAY_KEY_SECRET` as server environment variables (for example, in Vercel
+Project Settings). Never expose the secret with a `NEXT_PUBLIC_` prefix. Until
+configured, customers can continue to order through WhatsApp. See `.env.example`
+for the required variable names.
 
 ## Conventions
 

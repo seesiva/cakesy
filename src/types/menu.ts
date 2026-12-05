@@ -14,6 +14,7 @@ export interface ProductImage {
   src: string;
   alt: string;
   blurDataURL?: string;
+  kind?: "photo" | "illustration";
 }
 
 export interface MenuItem {

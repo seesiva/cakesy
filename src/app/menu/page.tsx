@@ -6,13 +6,14 @@ import { ProductCard } from "@/components/sections/ProductCard";
 import { categories, itemsByCategory, categoryNames } from "@/data/menu";
 import { cn } from "@/lib/utils";
 import type { Category } from "@/types/menu";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Menu",
   description:
     "Browse signature cakes, fruit cakes, brownies, desserts and cookies — handcrafted to order in Coimbatore.",
   alternates: {
-    canonical: "https://www.cakesy.in/menu",
+    canonical: `${site.url}/menu`,
   },
 };
 

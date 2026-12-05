@@ -14,7 +14,7 @@ export function ProductCard({ item }: { item: MenuItem }) {
   const image = item.image ?? categoryImages[item.category];
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-lg border border-border bg-surface shadow-sm transition-[transform,box-shadow] duration-slow ease-entrance hover:-translate-y-1.5 hover:shadow-lift">
+    <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-surface shadow-sm transition-[transform,box-shadow] duration-slow ease-entrance hover:-translate-y-1.5 hover:shadow-lift">
       <Link
         href={`/menu/${item.id}`}
         className="relative block aspect-square overflow-hidden focus-visible:outline-none"
@@ -25,6 +25,7 @@ export function ProductCard({ item }: { item: MenuItem }) {
           src={image.src}
           alt={image.alt}
           label={item.name}
+          kind={image.kind}
           sizes="(min-width:1024px) 25vw, (min-width:768px) 33vw, 50vw"
           className="h-full w-full transition-transform duration-slow ease-entrance group-hover:scale-[1.03]"
         />
@@ -36,7 +37,7 @@ export function ProductCard({ item }: { item: MenuItem }) {
       </Link>
 
       <div className="flex flex-1 flex-col gap-3 p-5">
-        <div className="flex flex-wrap gap-2">
+        <div className="flex min-h-22 flex-wrap content-start gap-2">
           <Badge variant="highlight">100% Eggless</Badge>
           {item.sameDayAvailable && (
             <Badge variant="status">Same-Day Available</Badge>
@@ -48,13 +49,15 @@ export function ProductCard({ item }: { item: MenuItem }) {
           )}
         </div>
 
-        <h3 className="font-display text-xl font-medium leading-snug text-text">
+        <h3 className="line-clamp-2 min-h-18 font-display text-xl font-medium leading-snug text-text">
           <Link href={`/menu/${item.id}`} className="hover:text-accent-text">
             {item.name}
           </Link>
         </h3>
 
-        <p className="text-sm leading-normal text-text-secondary">{item.descriptor}</p>
+        <p className="line-clamp-3 min-h-16 text-sm leading-normal text-text-secondary">
+          {item.descriptor}
+        </p>
 
         <div className="mt-auto pt-2">
           <ProductActions item={item} />

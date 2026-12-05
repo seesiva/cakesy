@@ -10,6 +10,7 @@ const COLS = [
     links: [
       { href: "/menu", label: "Menu" },
       { href: "/custom", label: "Custom Cake" },
+      { href: "/corporate-gifting", label: "Corporate Gifting" },
       { href: "/about", label: "Our Story" },
     ],
   },

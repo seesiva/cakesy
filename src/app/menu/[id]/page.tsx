@@ -1,12 +1,12 @@
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getItem, menu, itemsByCategory, categoryNames } from "@/data/menu";
-import { MediaPlaceholder } from "@/components/sections/MediaPlaceholder";
+import { getItem, menu, itemsByCategory, categoryNames, categoryImages } from "@/data/menu";
+import { ResponsiveImage } from "@/components/sections/ResponsiveImage";
 import { ProductCard } from "@/components/sections/ProductCard";
 import { Badge, TagBadge } from "@/components/ui/badge";
 import { ProductActions } from "@/components/sections/ProductActions";
+import { ProductDeliveryPanel } from "@/components/sections/ProductDeliveryPanel";
 import { Container } from "@/components/ui/container";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { buttonVariants } from "@/components/ui/button";
@@ -26,10 +26,22 @@ export async function generateMetadata({
   const item = getItem(id);
   if (!item) return { title: "Not found" };
   return {
-    title: item.name,
-    description: `${item.descriptor} Available to order in Coimbatore from Cakesy.`,
+    title: `${item.name} | 100% Eggless ${categoryNames[item.category]} in Coimbatore`,
+    description: `${item.descriptor} Order this 100% eggless ${categoryNames[item.category].toLowerCase()} creation, freshly made in Coimbatore by Cakesy.`,
     alternates: {
       canonical: `${site.url}/menu/${id}`,
+    },
+    openGraph: {
+      title: `${item.name} · Cakesy Coimbatore`,
+      description: `${item.descriptor} Handcrafted 100% eggless in Coimbatore.`,
+      url: `${site.url}/menu/${id}`,
+      images: [`${site.url}/menu/${id}/opengraph-image`],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${item.name} · Cakesy Coimbatore`,
+      description: `${item.descriptor} Handcrafted 100% eggless in Coimbatore.`,
+      images: [`${site.url}/menu/${id}/opengraph-image`],
     },
   };
 }
@@ -49,23 +61,38 @@ export default async function ProductPage({
   const orderMsg = `Hello ${site.name}! I'd like to order the ${item.name}${item.priceByWeight ? " (500g)" : ""} (${formatINR(item.priceINR)}).`;
 
   // Structured data — Product + Offer and Breadcrumb (no fabricated ratings).
+  const productImage = item.image ?? categoryImages[item.category];
+  const offers = item.priceByWeight
+    ? Object.entries(item.priceByWeight).map(([weight, price]) => ({
+        "@type": "Offer",
+        name: `${item.name} ${weight}`,
+        price,
+        priceCurrency: "INR",
+        availability:
+          item.available === false
+            ? "https://schema.org/PreOrder"
+            : "https://schema.org/InStock",
+        url: `${site.url}/menu/${item.id}`,
+      }))
+    : {
+        "@type": "Offer",
+        price: item.priceINR,
+        priceCurrency: "INR",
+        availability:
+          item.available === false
+            ? "https://schema.org/PreOrder"
+            : "https://schema.org/InStock",
+        url: `${site.url}/menu/${item.id}`,
+      };
   const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: item.name,
     description: item.descriptor,
+    image: `${site.url}${productImage.src}`,
     category: categoryNames[item.category],
     brand: { "@type": "Brand", name: site.name },
-    offers: {
-      "@type": "Offer",
-      price: item.priceINR,
-      priceCurrency: "INR",
-      availability:
-        item.available === false
-          ? "https://schema.org/PreOrder"
-          : "https://schema.org/InStock",
-      url: `${site.url}/menu/${item.id}`,
-    },
+    offers,
   };
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -107,18 +134,15 @@ export default async function ProductPage({
 
       <Container className="grid gap-10 py-10 lg:grid-cols-2 lg:gap-16">
         <div>
-          {item.image ? (
-            <Image
-              src={item.image.src}
-              alt={item.image.alt}
-              width={800}
-              height={1000}
-              priority
-              className="w-full rounded-image object-cover"
-            />
-          ) : (
-            <MediaPlaceholder label={item.name} className="aspect-[4/5] rounded-image" />
-          )}
+          <ResponsiveImage
+            src={productImage.src}
+            alt={productImage.alt}
+            label={item.name}
+            kind={productImage.kind}
+            sizes="(min-width:1024px) 50vw, 100vw"
+            priority
+            className="aspect-[4/5] rounded-image"
+          />
         </div>
 
         <div className="flex flex-col gap-5">
@@ -147,6 +171,8 @@ export default async function ProductPage({
               Order {item.priceByWeight ? "500g " : ""}on WhatsApp
             </a>
           </div>
+
+          <ProductDeliveryPanel />
 
           <dl className="mt-4 grid grid-cols-2 gap-4 border-t border-border pt-6 text-sm">
             <div>

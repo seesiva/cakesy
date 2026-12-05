@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/container";
 import { CustomCakeBuilder } from "@/components/sections/CustomCakeBuilder";
 import { MediaPlaceholder } from "@/components/sections/MediaPlaceholder";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Custom Cake",
   description:
     "Design a custom birthday or celebration cake in Coimbatore — choose size, flavour and message, then request a quote on WhatsApp.",
   alternates: {
-    canonical: "https://www.cakesy.in/custom",
+    canonical: `${site.url}/custom`,
   },
 };
 

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description:
     "Answers to common questions about ordering, delivery, customisation and payment at Cakesy.",
   alternates: {
-    canonical: "https://www.cakesy.in/faq",
+    canonical: `${site.url}/faq`,
   },
 };
 

@@ -16,6 +16,7 @@ export const categories: CategoryMeta[] = [
     image: {
       src: "/menu/layered-truffle-cake.png",
       alt: "Cakesy illustration of a layered chocolate celebration cake",
+      kind: "illustration",
     },
   },
   {
@@ -25,6 +26,7 @@ export const categories: CategoryMeta[] = [
     image: {
       src: "/menu/fruit-cake-slice.png",
       alt: "Cakesy illustration of a fruit cake slice",
+      kind: "illustration",
     },
   },
   {
@@ -34,6 +36,7 @@ export const categories: CategoryMeta[] = [
     image: {
       src: "/menu/brownie-stack.png",
       alt: "Cakesy illustration of a stack of chocolate brownies",
+      kind: "illustration",
     },
   },
   {
@@ -43,6 +46,7 @@ export const categories: CategoryMeta[] = [
     image: {
       src: "/menu/cinnamon-rolls-pair.png",
       alt: "Cakesy illustration of two freshly baked cinnamon rolls",
+      kind: "illustration",
     },
   },
   {
@@ -52,6 +56,7 @@ export const categories: CategoryMeta[] = [
     image: {
       src: "/menu/chocolate-chip-cookies.png",
       alt: "Cakesy illustration of chocolate chunk cookies",
+      kind: "illustration",
     },
   },
 ];
@@ -80,6 +85,7 @@ export const menu: MenuItem[] = [
     image: {
       src: "/menu/layered-truffle-cake.png",
       alt: "Cakesy illustration of a layered chocolate cake",
+      kind: "illustration",
     } },
   { id: "golden-praline-butterscotch", name: "Golden Praline Butterscotch", category: "signature", priceINR: 1249,
     priceByWeight: { "500g": 1249, "1kg": 2399 },
@@ -89,7 +95,8 @@ export const menu: MenuItem[] = [
     descriptor: "A rich chocolate cake layered with silky couverture ganache.", tags: ["bestseller"],
     image: {
       src: "/menu/couverture-truffle.jpg",
-      alt: "Couverture Truffle — chocolate ganache cake with a swirled finish, cherries and mint",
+      alt: "Cakesy's Couverture Truffle, an eggless chocolate ganache cake with a swirled finish, photographed in Coimbatore",
+      kind: "photo",
       blurDataURL: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAANAAwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCe51OeeRmWRkUH5VU4q1balcNCMFG9361nX1uLS9eJWLLnIz2zWlYaXHJbK7OwyegrHllc1bikf//Z",
     } },
   { id: "crimson-velvet", name: "Crimson Velvet", category: "signature", priceINR: 1349,
@@ -118,6 +125,7 @@ export const menu: MenuItem[] = [
     image: {
       src: "/menu/fruit-cake-slice.png",
       alt: "Cakesy illustration of a fruit-filled cake slice",
+      kind: "illustration",
     } },
   { id: "blueberry-bloom", name: "Blueberry Bloom", category: "fruit", priceINR: 1349,
     priceByWeight: { "500g": 1349, "1kg": 2599 },
@@ -136,6 +144,7 @@ export const menu: MenuItem[] = [
     image: {
       src: "/menu/brownie-stack.png",
       alt: "Cakesy illustration of rich, fudgy brownies",
+      kind: "illustration",
     } },
   { id: "walnut-toffee", name: "Walnut Toffee", category: "brownies", priceINR: 449,
     descriptor: "A rich brownie finished with roasted walnuts and golden caramel-toffee notes." },

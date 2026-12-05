@@ -31,8 +31,12 @@ export function ProductActions({ item }: ProductActionsProps) {
 
   return (
     <div className="flex flex-col gap-3">
-      {item.priceByWeight && (
-        <div role="group" aria-label={`${item.name} cake weight`} className="flex gap-2">
+      {item.priceByWeight ? (
+        <div
+          role="group"
+          aria-label={`${item.name} cake weight`}
+          className="flex h-11 gap-2"
+        >
           {(["500g", "1kg"] as const).map((option) => (
             <button
               key={option}
@@ -41,14 +45,16 @@ export function ProductActions({ item }: ProductActionsProps) {
               onClick={() => setWeight(option)}
               className={
                 weight === option
-                  ? "min-h-11 rounded-pill bg-primary px-4 text-sm font-semibold text-primary-fg"
-                  : "min-h-11 rounded-pill border border-border px-4 text-sm font-semibold text-text hover:bg-bg-warm"
+                  ? "min-h-11 rounded-pill bg-primary px-2 text-sm font-semibold text-primary-fg"
+                  : "min-h-11 rounded-pill border border-border px-2 text-sm font-semibold text-text hover:bg-bg-warm"
               }
             >
               {option}
             </button>
           ))}
         </div>
+      ) : (
+        <div className="h-11" aria-hidden="true" />
       )}
       <div className="flex flex-col items-start gap-2">
         <span className="font-display text-lg tabular-nums text-text">

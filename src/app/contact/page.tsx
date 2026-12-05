@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description:
     "Call or WhatsApp Cakesy in Coimbatore for custom cakes, birthday cakes, brownies and celebration desserts made to order.",
   alternates: {
-    canonical: "https://www.cakesy.in/contact",
+    canonical: `${site.url}/contact`,
   },
 };
 
