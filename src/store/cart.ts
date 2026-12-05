@@ -1,20 +1,28 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import type { CakeWeight } from "@/types/menu";
 
 export interface CartLine {
   id: string;
   name: string;
   priceINR: number;
   qty: number;
+  weight?: CakeWeight;
 }
 
 interface CartState {
   lines: CartLine[];
   isOpen: boolean;
-  add: (item: { id: string; name: string; priceINR: number }) => void;
+  deliveryArea: string;
+  otherDeliveryArea: string;
+  preferredDeliveryDate: string;
+  add: (item: { id: string; name: string; priceINR: number; weight?: CakeWeight }) => void;
   setQty: (id: string, qty: number) => void;
   remove: (id: string) => void;
   clear: () => void;
+  setDeliveryArea: (area: string) => void;
+  setOtherDeliveryArea: (area: string) => void;
+  setPreferredDeliveryDate: (date: string) => void;
   openCart: () => void;
   closeCart: () => void;
   toggleCart: () => void;
@@ -26,18 +34,25 @@ export const useCart = create<CartState>()(
     (set) => ({
       lines: [],
       isOpen: false,
+      deliveryArea: "",
+      otherDeliveryArea: "",
+      preferredDeliveryDate: "",
       add: (item) =>
         set((s) => {
-          const existing = s.lines.find((l) => l.id === item.id);
+          const lineId = item.weight ? `${item.id}-${item.weight}` : item.id;
+          const existing = s.lines.find((l) => l.id === lineId);
           if (existing) {
             return {
               lines: s.lines.map((l) =>
-                l.id === item.id ? { ...l, qty: l.qty + 1 } : l,
+                l.id === lineId ? { ...l, qty: l.qty + 1 } : l,
               ),
               isOpen: true,
             };
           }
-          return { lines: [...s.lines, { ...item, qty: 1 }], isOpen: true };
+          return {
+            lines: [...s.lines, { ...item, id: lineId, qty: 1 }],
+            isOpen: true,
+          };
         }),
       setQty: (id, qty) =>
         set((s) => ({
@@ -48,11 +63,28 @@ export const useCart = create<CartState>()(
         })),
       remove: (id) => set((s) => ({ lines: s.lines.filter((l) => l.id !== id) })),
       clear: () => set({ lines: [] }),
+      setDeliveryArea: (deliveryArea) =>
+        set((s) => ({
+          deliveryArea,
+          otherDeliveryArea:
+            deliveryArea === "Other" ? s.otherDeliveryArea : "",
+        })),
+      setOtherDeliveryArea: (otherDeliveryArea) => set({ otherDeliveryArea }),
+      setPreferredDeliveryDate: (preferredDeliveryDate) =>
+        set({ preferredDeliveryDate }),
       openCart: () => set({ isOpen: true }),
       closeCart: () => set({ isOpen: false }),
       toggleCart: () => set((s) => ({ isOpen: !s.isOpen })),
     }),
-    { name: "cakesy-cart", partialize: (s) => ({ lines: s.lines }) },
+    {
+      name: "cakesy-cart",
+      partialize: (s) => ({
+        lines: s.lines,
+        deliveryArea: s.deliveryArea,
+        otherDeliveryArea: s.otherDeliveryArea,
+        preferredDeliveryDate: s.preferredDeliveryDate,
+      }),
+    },
   ),
 );
 

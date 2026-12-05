@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { CategoryMeta } from "@/types/menu";
 import { itemsByCategory } from "@/data/menu";
+import { ResponsiveImage } from "./ResponsiveImage";
 
 /** Category explorer card (design-system/03-components.md §7). */
 export function CategoryCard({ category }: { category: CategoryMeta }) {
@@ -9,14 +10,18 @@ export function CategoryCard({ category }: { category: CategoryMeta }) {
   return (
     <Link
       href={`/menu?category=${category.id}`}
-      className="group relative flex flex-col justify-between gap-8 overflow-hidden rounded-lg border border-border bg-surface p-6 transition-[transform,box-shadow] duration-slow ease-entrance hover:-translate-y-1.5 hover:shadow-lift"
+      aria-label={`${category.name}, ${count} creations`}
+      className="group relative flex flex-col justify-between gap-6 overflow-hidden rounded-lg border border-border bg-surface p-5 transition-[transform,box-shadow] duration-slow ease-entrance hover:-translate-y-1.5 hover:shadow-lift"
     >
       <span className="hairline-frame pointer-events-none absolute inset-3 rounded-md opacity-0 transition-opacity duration-slow group-hover:opacity-100" />
-      <div className="flex aspect-[5/4] items-center justify-center rounded-md bg-gradient-to-br from-cream-100 to-cream-300">
-        <span className="font-display text-5xl text-accent/40">
-          {category.name.charAt(0)}
-        </span>
-      </div>
+      <ResponsiveImage
+        key={category.image.src}
+        src={category.image.src}
+        alt={category.image.alt}
+        label={category.name}
+        sizes="(min-width:1024px) 20vw, (min-width:768px) 33vw, 50vw"
+        className="aspect-[4/3] rounded-md transition-transform duration-slow ease-entrance group-hover:scale-[1.02]"
+      />
       <div className="flex flex-col gap-1">
         <p className="text-2xs font-semibold uppercase tracking-wider text-text-muted">
           {count} creations

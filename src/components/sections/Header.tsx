@@ -12,6 +12,17 @@ import { buttonVariants } from "@/components/ui/button";
 import { useCart, selectCount } from "@/store/cart";
 import { useHydrated } from "@/lib/use-hydrated";
 
+function EgglessMark() {
+  return (
+    <span className="inline-flex items-center gap-2 rounded-sm border border-success/40 px-2 py-1 text-2xs font-semibold text-success">
+      <span className="grid size-4 place-items-center border-2 border-success" aria-hidden="true">
+        <span className="size-1.5 rounded-full bg-success" />
+      </span>
+      100% Eggless
+    </span>
+  );
+}
+
 const NAV = [
   { href: "/menu", label: "Menu" },
   { href: "/custom", label: "Custom Cake" },
@@ -62,8 +73,14 @@ export function Header() {
           : "bg-transparent",
       )}
     >
+      <p className="bg-primary px-gutter py-2 text-center text-2xs font-medium leading-relaxed text-primary-fg sm:text-sm">
+        100% Eggless Artisan Patisserie • Handcrafted to Order in Coimbatore • Same-Day Delivery on Select Items
+      </p>
       <div className="mx-auto flex h-20 max-w-content items-center justify-between px-gutter">
-        <Logo compact={scrolled} />
+        <div className="flex items-center gap-2 sm:gap-4">
+          <Logo compact={scrolled} />
+          <EgglessMark />
+        </div>
 
         <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
           {NAV.map((item) => {

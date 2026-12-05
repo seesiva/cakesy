@@ -8,6 +8,13 @@ export type Category =
   | "cookies";
 
 export type DietTag = "eggless" | "bestseller" | "new" | "seasonal";
+export type CakeWeight = "500g" | "1kg";
+
+export interface ProductImage {
+  src: string;
+  alt: string;
+  blurDataURL?: string;
+}
 
 export interface MenuItem {
   /** Stable slug, e.g. "crimson-velvet". */
@@ -18,8 +25,12 @@ export interface MenuItem {
   category: Category;
   /** Integer rupees. Format with formatINR(). NOTE: placeholder pricing — confirm. */
   priceINR: number;
+  /** Indicative 500g/1kg pricing for cakes; 500g matches priceINR. */
+  priceByWeight?: Record<CakeWeight, number>;
+  unitLabel?: string;
+  sameDayAvailable?: boolean;
   tags?: DietTag[];
-  image?: { src: string; alt: string; blurDataURL?: string };
+  image?: ProductImage;
   /** false → "Made to order" / "Sold out". Defaults to true. */
   available?: boolean;
 }
@@ -29,4 +40,5 @@ export interface CategoryMeta {
   name: string;
   /** Short line shown on the category card. */
   blurb: string;
+  image: ProductImage;
 }

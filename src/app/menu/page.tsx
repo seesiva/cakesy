@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   title: "Menu",
   description:
     "Browse signature cakes, fruit cakes, brownies, desserts and cookies — handcrafted to order in Coimbatore.",
+  alternates: {
+    canonical: "https://www.cakesy.in/menu",
+  },
 };
 
 const FILTERS = [

@@ -10,7 +10,10 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Our Story",
   description:
-    "Cakesy began in 2019, baking for family and friends. Meet the artisan patisserie behind the cakes.",
+    "Learn how Cakesy grew from home baking into a boutique artisan patisserie in Coimbatore, crafting custom cakes and celebration desserts to order.",
+  alternates: {
+    canonical: "https://www.cakesy.in/about",
+  },
 };
 
 const TIMELINE = [

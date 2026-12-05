@@ -5,8 +5,8 @@ import type { Metadata } from "next";
 import { getItem, menu, itemsByCategory, categoryNames } from "@/data/menu";
 import { MediaPlaceholder } from "@/components/sections/MediaPlaceholder";
 import { ProductCard } from "@/components/sections/ProductCard";
-import { AddToBox } from "@/components/ui/add-to-box";
-import { TagBadge } from "@/components/ui/badge";
+import { Badge, TagBadge } from "@/components/ui/badge";
+import { ProductActions } from "@/components/sections/ProductActions";
 import { Container } from "@/components/ui/container";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { buttonVariants } from "@/components/ui/button";
@@ -25,7 +25,13 @@ export async function generateMetadata({
   const { id } = await params;
   const item = getItem(id);
   if (!item) return { title: "Not found" };
-  return { title: item.name, description: item.descriptor };
+  return {
+    title: item.name,
+    description: `${item.descriptor} Available to order in Coimbatore from Cakesy.`,
+    alternates: {
+      canonical: `${site.url}/menu/${id}`,
+    },
+  };
 }
 
 export default async function ProductPage({
@@ -40,7 +46,7 @@ export default async function ProductPage({
   const related = itemsByCategory(item.category)
     .filter((i) => i.id !== item.id)
     .slice(0, 4);
-  const orderMsg = `Hello ${site.name}! I'd like to order the ${item.name} (${formatINR(item.priceINR)}). `;
+  const orderMsg = `Hello ${site.name}! I'd like to order the ${item.name}${item.priceByWeight ? " (500g)" : ""} (${formatINR(item.priceINR)}).`;
 
   // Structured data — Product + Offer and Breadcrumb (no fabricated ratings).
   const productJsonLd = {
@@ -116,35 +122,38 @@ export default async function ProductPage({
         </div>
 
         <div className="flex flex-col gap-5">
-          {item.tags && item.tags.length > 0 && (
-            <div className="flex flex-wrap gap-2">
-              {item.tags.map((t) => (
+          <div className="flex flex-wrap gap-2">
+            <Badge variant="highlight">100% Eggless</Badge>
+            {item.sameDayAvailable && (
+              <Badge variant="status">Same-Day Available</Badge>
+            )}
+            {item.tags && item.tags.length > 0 && (
+              item.tags.map((t) => (
                 <TagBadge key={t} tag={t} />
-              ))}
-            </div>
-          )}
+              ))
+            )}
+          </div>
           <h1 className="font-display text-4xl font-medium text-text">{item.name}</h1>
-          <p className="font-display text-2xl tabular-nums text-text">
-            {formatINR(item.priceINR)}
-          </p>
           <p className="measure text-lg text-text-secondary">{item.descriptor}</p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <AddToBox item={item} />
+            <ProductActions item={item} />
             <a
               href={whatsappLink(orderMsg)}
               target="_blank"
               rel="noopener noreferrer"
               className={buttonVariants({ variant: "whatsapp", pill: true })}
             >
-              Order on WhatsApp
+              Order {item.priceByWeight ? "500g " : ""}on WhatsApp
             </a>
           </div>
 
           <dl className="mt-4 grid grid-cols-2 gap-4 border-t border-border pt-6 text-sm">
             <div>
               <dt className="font-semibold text-text">Made to order</dt>
-              <dd className="text-text-secondary">{site.leadTimeHours}h notice appreciated</dd>
+              <dd className="text-text-secondary">
+                4-hour notice for signature cakes; 24 hours for custom cakes
+              </dd>
             </div>
             <div>
               <dt className="font-semibold text-text">Delivery</dt>

@@ -19,22 +19,21 @@ export function Hero() {
           className="max-w-[15ch] animate-reveal-up font-display text-hero font-normal tracking-tighter text-text"
           style={{ animationDelay: "80ms" }}
         >
-          Cakes worth the occasion.
+          Coimbatore’s 100% Eggless Artisan Patisserie.
         </h1>
         <p
           className="measure animate-reveal-up text-lg text-text-secondary"
           style={{ animationDelay: "160ms" }}
         >
-          Handcrafted in small batches and made to order — a boutique patisserie
-          born in {site.locality}, crafting for family and friends since{" "}
-          {site.established}.
+          Small-batch celebration cakes, Belgian couverture brownies, and desserts
+          baked fresh to order since {site.established} — zero eggs, zero compromises.
         </p>
         <div
           className="flex animate-reveal-up flex-wrap items-center gap-4"
           style={{ animationDelay: "240ms" }}
         >
-          <Link href="/menu" className={buttonVariants({ variant: "primary", size: "lg" })}>
-            Explore the Menu
+          <Link href="#signatures" className={buttonVariants({ variant: "primary", size: "lg" })}>
+            Explore Eggless Menu
           </Link>
           <a
             href={whatsappLink(`Hello ${site.name}! I'd like to place an order.`)}

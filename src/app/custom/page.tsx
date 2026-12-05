@@ -6,7 +6,10 @@ import { MediaPlaceholder } from "@/components/sections/MediaPlaceholder";
 export const metadata: Metadata = {
   title: "Custom Cake",
   description:
-    "Design a custom cake for your occasion — choose size, flavour and message, and we'll send a quote on WhatsApp.",
+    "Design a custom birthday or celebration cake in Coimbatore — choose size, flavour and message, then request a quote on WhatsApp.",
+  alternates: {
+    canonical: "https://www.cakesy.in/custom",
+  },
 };
 
 export default function CustomPage() {

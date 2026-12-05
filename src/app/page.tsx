@@ -5,12 +5,16 @@ import { ProductCard } from "@/components/sections/ProductCard";
 import { CategoryCard } from "@/components/sections/CategoryCard";
 import { Reveal } from "@/components/ui/reveal";
 import { MediaPlaceholder } from "@/components/sections/MediaPlaceholder";
+import { ReviewsSection } from "@/components/sections/ReviewsSection";
+import { DeliveryInfoStrip } from "@/components/sections/DeliveryInfoStrip";
+import { CustomCakeBuilder } from "@/components/sections/CustomCakeBuilder";
 import { buttonVariants } from "@/components/ui/button";
 import { menu, categories } from "@/data/menu";
 import { site, whatsappLink } from "@/lib/site";
 
 export default function Home() {
   const signatures = menu.filter((m) => m.tags?.includes("bestseller")).slice(0, 4);
+  const tasterBox = menu.find((item) => item.id === "cakesy-eggless-taster-box");
 
   return (
     <>
@@ -34,13 +38,13 @@ export default function Home() {
       </Section>
 
       {/* Signatures */}
-      <Section>
+      <Section id="signatures" className="scroll-mt-24">
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeading
-              eyebrow="Most loved"
+              eyebrow="100% Eggless bestsellers"
               title="Our signatures"
-              intro="A handful of the creations our regulars come back for."
+              intro="Small-batch favourites, baked fresh to order in Coimbatore."
             />
             <Link
               href="/menu"
@@ -56,8 +60,16 @@ export default function Home() {
               <ProductCard item={item} />
             </Reveal>
           ))}
+          {tasterBox && (
+            <Reveal key={tasterBox.id}>
+              <ProductCard item={tasterBox} />
+            </Reveal>
+          )}
         </div>
       </Section>
+
+      <ReviewsSection />
+      <DeliveryInfoStrip />
 
       {/* Category explorer */}
       <Section warm>
@@ -95,15 +107,27 @@ export default function Home() {
                 craftsmanship of a boutique patisserie.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/custom" className={buttonVariants({ variant: "primary" })}>
-                  Design a custom cake
-                </Link>
                 <Link href="/about" className={buttonVariants({ variant: "link" })}>
                   Meet the makers →
                 </Link>
               </div>
             </div>
           </Reveal>
+        </div>
+      </Section>
+
+      <Section id="custom-cake-inquiry" warm>
+        <div className="mx-auto max-w-3xl">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Made for your moment"
+              title="Build your custom cake"
+              intro="Share the occasion, size, flavour and date. We’ll take it from there on WhatsApp."
+            />
+          </Reveal>
+          <div className="mt-8">
+            <CustomCakeBuilder />
+          </div>
         </div>
       </Section>
 

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { site, whatsappLink } from "@/lib/site";
+import { site, openWhatsApp } from "@/lib/site";
 
 const labelCls = "text-sm font-semibold text-text";
 const fieldCls =
@@ -33,7 +33,7 @@ export function ContactForm() {
     ]
       .filter((l) => l !== null)
       .join("\n");
-    window.open(whatsappLink(msg), "_blank", "noopener,noreferrer");
+    openWhatsApp(msg);
   }
 
   return (

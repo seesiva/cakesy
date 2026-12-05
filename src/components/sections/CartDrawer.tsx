@@ -3,16 +3,37 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { X, Minus, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
 import { useCart, selectTotal, selectCount, type CartLine } from "@/store/cart";
 import { formatINR } from "@/lib/utils";
 import { site, whatsappLink } from "@/lib/site";
 import { buttonVariants } from "@/components/ui/button";
 
-function buildOrderMessage(lines: CartLine[], total: number): string {
+const DELIVERY_AREAS = [
+  "RS Puram",
+  "Race Course",
+  "Peelamedu",
+  "Saravanampatti",
+  "Ganapathy",
+  "Saibaba Colony",
+  "Avinashi Road",
+  "Kovaipudur",
+  "Other",
+];
+
+function buildOrderMessage(
+  lines: CartLine[],
+  total: number,
+  deliveryArea: string,
+  preferredDeliveryDate: string,
+): string {
   const items = lines
-    .map((l) => `• ${l.name} × ${l.qty} — ${formatINR(l.priceINR * l.qty)}`)
+    .map(
+      (line) =>
+        `- ${line.qty}x ${line.name}${line.weight ? ` (${line.weight})` : ""} - ${formatINR(line.priceINR * line.qty)}`,
+    )
     .join("\n");
-  return `Hello ${site.name}! I'd like to order:\n${items}\n\nTotal: ${formatINR(total)}\n\n(Sent from cakesy.in — please confirm availability & delivery.)`;
+  return `Hi ${site.name}! I'd like to place a 100% Eggless order:\n${items}\nTotal: ${formatINR(total)}\nDelivery Area: ${deliveryArea}\nPreferred Date: ${preferredDeliveryDate}`;
 }
 
 export function CartDrawer() {
@@ -21,10 +42,38 @@ export function CartDrawer() {
   const setQty = useCart((s) => s.setQty);
   const remove = useCart((s) => s.remove);
   const clear = useCart((s) => s.clear);
+  const deliveryArea = useCart((s) => s.deliveryArea);
+  const otherDeliveryArea = useCart((s) => s.otherDeliveryArea);
+  const preferredDeliveryDate = useCart((s) => s.preferredDeliveryDate);
+  const setDeliveryArea = useCart((s) => s.setDeliveryArea);
+  const setOtherDeliveryArea = useCart((s) => s.setOtherDeliveryArea);
+  const setPreferredDeliveryDate = useCart((s) => s.setPreferredDeliveryDate);
   const openCart = useCart((s) => s.openCart);
   const closeCart = useCart((s) => s.closeCart);
   const total = useCart(selectTotal);
   const count = useCart(selectCount);
+  const [dateError, setDateError] = useState("");
+
+  const checkoutArea =
+    deliveryArea === "Other" ? otherDeliveryArea.trim() : deliveryArea;
+  const canCheckout = Boolean(checkoutArea && preferredDeliveryDate);
+
+  function completeOrder() {
+    const selectedDate = new Date(`${preferredDeliveryDate}T00:00:00`);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    if (selectedDate < today) {
+      setDateError("Choose today or a future delivery date.");
+      return;
+    }
+
+    setDateError("");
+    const checkoutUrl = whatsappLink(
+      buildOrderMessage(lines, total, checkoutArea, preferredDeliveryDate),
+    );
+    window.open(checkoutUrl, "_blank", "noopener,noreferrer");
+  }
 
   return (
     <Dialog.Root open={isOpen} onOpenChange={(o) => (o ? openCart() : closeCart())}>
@@ -36,7 +85,7 @@ export function CartDrawer() {
         >
           <header className="flex items-center justify-between border-b border-border px-6 py-5">
             <Dialog.Title className="font-display text-xl font-medium text-text">
-              Your box{count > 0 ? ` · ${count}` : ""}
+              Your Box{count > 0 ? ` · ${count}` : ""}
             </Dialog.Title>
             <Dialog.Close
               className="grid size-11 place-items-center rounded-sm text-text-secondary hover:bg-bg-warm"
@@ -70,6 +119,7 @@ export function CartDrawer() {
                       <p className="font-display text-lg leading-snug text-text">{l.name}</p>
                       <p className="text-sm tabular-nums text-text-secondary">
                         {formatINR(l.priceINR)}
+                        {l.weight ? ` / ${l.weight}` : ""}
                       </p>
                       <div className="mt-3 inline-flex items-center rounded-sm border border-border">
                         <button
@@ -107,6 +157,59 @@ export function CartDrawer() {
                 ))}
               </ul>
 
+              <div className="grid gap-3 border-t border-border px-6 py-4">
+                <div className="flex flex-col gap-1">
+                  <label htmlFor="delivery-area" className="text-sm font-semibold text-text">
+                    Coimbatore area
+                  </label>
+                  <select
+                    id="delivery-area"
+                    required
+                    value={deliveryArea}
+                    onChange={(event) => setDeliveryArea(event.target.value)}
+                    className="h-11 w-full rounded-sm border border-border bg-surface px-3 text-sm text-text focus-visible:outline-none"
+                  >
+                    <option value="">Select an area</option>
+                    {DELIVERY_AREAS.map((area) => (
+                      <option key={area} value={area}>{area}</option>
+                    ))}
+                  </select>
+                </div>
+                {deliveryArea === "Other" && (
+                  <div className="flex flex-col gap-1">
+                    <label htmlFor="other-delivery-area" className="text-sm font-semibold text-text">
+                      Your locality
+                    </label>
+                    <input
+                      id="other-delivery-area"
+                      required
+                      value={otherDeliveryArea}
+                      onChange={(event) => setOtherDeliveryArea(event.target.value)}
+                      className="h-11 w-full rounded-sm border border-border bg-surface px-3 text-sm text-text focus-visible:outline-none"
+                    />
+                  </div>
+                )}
+                <div className="flex flex-col gap-1">
+                  <label htmlFor="preferred-delivery-date" className="text-sm font-semibold text-text">
+                    Preferred delivery date
+                  </label>
+                  <input
+                    id="preferred-delivery-date"
+                    type="date"
+                    required
+                    value={preferredDeliveryDate}
+                    onChange={(event) => {
+                      setDateError("");
+                      setPreferredDeliveryDate(event.target.value);
+                    }}
+                    className="h-11 w-full rounded-sm border border-border bg-surface px-3 text-sm text-text focus-visible:outline-none"
+                  />
+                </div>
+                {dateError && (
+                  <p className="text-xs text-danger" role="alert">{dateError}</p>
+                )}
+              </div>
+
               <footer className="border-t border-border px-6 py-5">
                 <div className="mb-4 flex items-center justify-between">
                   <span className="text-sm text-text-secondary">Subtotal</span>
@@ -117,17 +220,22 @@ export function CartDrawer() {
                 <p className="mb-4 text-xs text-text-muted">
                   Prices are indicative. We confirm the final quote and delivery on WhatsApp.
                 </p>
-                <a
-                  href={whatsappLink(buildOrderMessage(lines, total))}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={buttonVariants({ variant: "whatsapp", size: "lg", pill: true, className: "w-full" })}
+                <button
+                  type="button"
+                  disabled={!canCheckout}
+                  onClick={completeOrder}
+                  className={buttonVariants({ variant: "whatsapp", size: "lg", pill: true, className: "w-full disabled:pointer-events-none disabled:opacity-40" })}
                 >
-                  Order on WhatsApp
-                </a>
+                  Complete Order on WhatsApp
+                </button>
+                {!canCheckout && (
+                  <p className="mt-2 text-center text-xs text-text-muted" aria-live="polite">
+                    Select a delivery area and date to continue.
+                  </p>
+                )}
                 <button
                   onClick={clear}
-                  className="mt-3 w-full text-center text-xs text-text-muted underline-offset-4 hover:underline"
+                className="mt-3 min-h-11 w-full text-center text-xs text-text-muted underline-offset-4 hover:underline"
                 >
                   Clear box
                 </button>

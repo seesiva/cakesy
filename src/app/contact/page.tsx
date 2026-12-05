@@ -6,9 +6,12 @@ import { site, whatsappLink } from "@/lib/site";
 import { buttonVariants } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact Cakesy in Coimbatore",
   description:
-    "Get in touch with Cakesy — order on WhatsApp, call, or send us a message. Serving Coimbatore.",
+    "Call or WhatsApp Cakesy in Coimbatore for custom cakes, birthday cakes, brownies and celebration desserts made to order.",
+  alternates: {
+    canonical: "https://www.cakesy.in/contact",
+  },
 };
 
 export default function ContactPage() {
@@ -42,7 +45,17 @@ export default function ContactPage() {
               <Phone className="mt-0.5 size-5 text-accent" aria-hidden />
               <div>
                 <dt className="text-sm font-semibold text-text">Phone</dt>
-                <dd><a href={`tel:${site.phone.replace(/\s/g, "")}`} className="text-text-secondary hover:text-text">{site.phone}</a></dd>
+                <dd className="flex flex-col">
+                  {site.phones.map((phone) => (
+                    <a
+                      key={phone}
+                      href={`tel:${phone.replace(/\s/g, "")}`}
+                      className="text-text-secondary hover:text-text"
+                    >
+                      {phone}
+                    </a>
+                  ))}
+                </dd>
               </div>
             </div>
             <div className="flex items-start gap-3">

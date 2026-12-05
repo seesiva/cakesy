@@ -22,7 +22,7 @@ export function WhatsAppFab() {
       rel="noopener noreferrer"
       aria-label="Order on WhatsApp"
       className={cn(
-        "group fixed bottom-6 right-6 z-float inline-flex h-14 items-center gap-3 rounded-pill bg-whatsapp px-4 text-white shadow-lg transition-all duration-slow ease-entrance hover:bg-whatsapp-hover",
+        "group fixed bottom-6 right-6 z-float hidden h-14 items-center gap-3 rounded-pill bg-whatsapp px-4 text-white shadow-lg transition-all duration-slow ease-entrance hover:bg-whatsapp-hover md:inline-flex",
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0",
       )}
     >
