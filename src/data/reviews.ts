@@ -14,7 +14,7 @@ export const customerReviews: CustomerReview[] = [
   },
   {
     quote:
-      "Cake superb nga. Tiramisu and brownie are a little high in sweetness. Texture and softness are nice.",
+      "Cake superb nga! Texture and softness were amazing, we really loved it. Just felt the tiramisu and brownie were a tiny bit on the sweeter side for us—everything else was spot on!",
     name: "Akila",
     date: "2026-08-18",
     dateLabel: "18 August 2026",
