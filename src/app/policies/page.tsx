@@ -19,7 +19,7 @@ const SECTIONS = [
   {
     id: "delivery",
     title: "Delivery",
-    body: `We deliver across ${site.locality}. Delivery timing and charges are confirmed on WhatsApp based on your location. Please ensure someone is available to receive the order at the agreed time.`,
+    body: `Local orders in ${site.locality} are delivered through Porter or another third-party delivery partner, depending on rider availability. We confirm serviceability, any delivery fee, and the estimated delivery window before accepting your order. The delivery checker shows fees for listed pincodes; other locations need confirmation before ordering. Please provide a complete address and reachable phone number, and make sure someone is available to receive the order. Dispatch updates and live tracking depend on the delivery partner and may not always be available. Traffic, weather, and partner availability can affect arrival times. Contact Cakesy promptly if there is an issue with your delivery.`,
   },
   {
     id: "cancellation",
@@ -38,7 +38,7 @@ export default function PoliciesPage() {
     <Container width="prose" className="py-section">
       <p className="eyebrow">Good to know</p>
       <h1 className="mt-3 font-display text-4xl font-medium text-text">Policies</h1>
-      <p className="mt-2 text-sm text-text-muted">Last updated: July 2026</p>
+      <p className="mt-2 text-sm text-text-muted">Last updated: December 2026</p>
 
       <div className="mt-10 flex flex-col gap-10">
         {SECTIONS.map((s) => (

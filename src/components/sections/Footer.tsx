@@ -11,6 +11,7 @@ const COLS = [
       { href: "/menu", label: "Menu" },
       { href: "/custom", label: "Custom Cake" },
       { href: "/corporate-gifting", label: "Corporate Gifting" },
+      { href: "/why-eggless", label: "Why Eggless?" },
       { href: "/about", label: "Our Story" },
     ],
   },
@@ -29,7 +30,7 @@ export function Footer() {
     <footer className="bg-surface-inverse text-text-on-dark">
       <Container className="grid gap-12 py-section md:grid-cols-[1.5fr_1fr_1fr_1.4fr]">
         <div className="flex flex-col gap-4">
-          <Logo onDark />
+          <Logo />
           <p className="measure-tight text-sm text-cream-200/80">
             Handcrafted artisan cakes, brownies and desserts — made to order in{" "}
             {site.locality} since {site.established}.

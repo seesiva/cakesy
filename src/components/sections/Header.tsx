@@ -79,7 +79,7 @@ export function Header() {
       </p>
       <div className="mx-auto flex h-20 max-w-content items-center justify-between px-gutter">
         <div className="flex items-center gap-2 sm:gap-4">
-          <Logo compact={scrolled} />
+          <Logo compact={scrolled} priority />
           <EgglessMark />
         </div>
 

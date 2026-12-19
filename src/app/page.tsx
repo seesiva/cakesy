@@ -7,6 +7,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { MediaPlaceholder } from "@/components/sections/MediaPlaceholder";
 import { ReviewsSection } from "@/components/sections/ReviewsSection";
 import { DeliveryInfoStrip } from "@/components/sections/DeliveryInfoStrip";
+import { EgglessStorySection } from "@/components/sections/EgglessStorySection";
 import { CustomCakeBuilder } from "@/components/sections/CustomCakeBuilder";
 import { buttonVariants } from "@/components/ui/button";
 import { menu, categories } from "@/data/menu";
@@ -70,6 +71,7 @@ export default function Home() {
 
       <ReviewsSection />
       <DeliveryInfoStrip />
+      <EgglessStorySection />
 
       {/* Category explorer */}
       <Section warm>

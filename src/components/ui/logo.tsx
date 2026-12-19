@@ -1,19 +1,15 @@
 import Link from "next/link";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { site } from "@/lib/site";
 
-/**
- * Primary lockup — serif "cakesy" wordmark + "ARTISAN PATISSERIE" descriptor,
- * per the identity assets (design-system/README §3). Gold wordmark is large
- * enough (≥24px) to satisfy AA-large; the descriptor uses accessible slate blue.
- */
 export function Logo({
   compact = false,
-  onDark = false,
+  priority = false,
   className,
 }: {
   compact?: boolean;
-  onDark?: boolean;
+  priority?: boolean;
   className?: string;
 }) {
   return (
@@ -22,24 +18,15 @@ export function Logo({
       aria-label={`${site.name} — ${site.tagline}, home`}
       className={cn("inline-flex flex-col leading-none", className)}
     >
-      <span
-        className={cn(
-          "font-display text-2xl lowercase tracking-tight",
-          onDark ? "text-accent" : "text-accent",
-        )}
-      >
-        {site.name.toLowerCase()}
-      </span>
-      {!compact && (
-        <span
-          className={cn(
-            "mt-1 text-[0.58rem] font-semibold uppercase tracking-widest",
-            onDark ? "text-cream-200" : "text-secondary",
-          )}
-        >
-          {site.tagline}
-        </span>
-      )}
+      <Image
+        src="/cakesy-logo.svg"
+        alt=""
+        width={745}
+        height={360}
+        priority={priority}
+        sizes={compact ? "(min-width: 640px) 7rem, 6rem" : "(min-width: 640px) 9rem, 7rem"}
+        className={cn("h-auto object-contain", compact ? "w-24 sm:w-28" : "w-28 sm:w-36")}
+      />
     </Link>
   );
 }
